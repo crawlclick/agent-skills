@@ -1,5 +1,8 @@
 # CrawlClick agent skills
 
+[![CI](https://github.com/crawlclick/agent-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/crawlclick/agent-skills/actions/workflows/ci.yml)
+[![License](https://img.shields.io/github/license/crawlclick/agent-skills)](LICENSE)
+
 Skills that teach coding agents — Claude Code, Codex, Cursor, and anything else that reads
 [Agent Skills](https://agentskills.io) or plain Markdown instructions — how to integrate with
 [CrawlClick](https://www.crawlclick.com) correctly: the exact routes, headers, status codes,
@@ -55,6 +58,14 @@ code. Money is integer micro-dollars.
 
 See [AGENTS.md](AGENTS.md). Every fact must be traceable to a page on docs.crawlclick.com;
 `node scripts/check-skills.mjs` must pass.
+
+## Releasing
+
+1. Record changes under `## [Unreleased]` in [CHANGELOG.md](CHANGELOG.md).
+2. To release, rename that section to `## [X.Y.Z] - YYYY-MM-DD` and merge it.
+3. Tag and push: `git tag vX.Y.Z && git push origin vX.Y.Z`.
+
+The release workflow publishes a GitHub Release with that changelog section as its notes, and fails if the section is missing.
 
 ## Licence
 
